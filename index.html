@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>تطبيق sn21 — تشغيل وتثبيت مباشر من المتصفح</title>
+  <meta name="description" content="افتح تطبيق sn21 مباشرة من متصفح Google Chrome وثبّته كتطبيق على هاتفك بدون الحاجة إلى Google Play أو ملفات APK.">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="sn21">
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icons/favicon.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="card hero" aria-labelledby="app-title">
+      <div class="app-icon-wrap">
+        <img src="./icons/icon-192.png" alt="أيقونة تطبيق sn21" class="app-icon" width="96" height="96">
+      </div>
+
+      <h1 id="app-title" class="hero-title">تطبيق sn21</h1>
+      <p class="hero-subtitle">
+        يعمل مباشرة عبر Google Chrome ويمكن تثبيته على شاشة الهاتف كتطبيق مستقل دون الحاجة إلى Google Play أو ملفات APK.
+      </p>
+
+      <div id="installed-badge" class="status-banner" hidden>
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+        <span>مثبّت ويعمل كتطبيق</span>
+      </div>
+
+      <div class="actions">
+        <button id="install-btn" class="btn btn-primary" type="button">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 21h14"></path>
+          </svg>
+          <span id="install-btn-label">تثبيت التطبيق الآن</span>
+        </button>
+
+        <div class="btn-secondary-row">
+          <button id="share-btn" class="btn btn-secondary" type="button">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <path d="m8.6 13.5 6.8 4"></path>
+              <path d="m15.4 6.5-6.8 4"></path>
+            </svg>
+            <span>مشاركة الرابط</span>
+          </button>
+
+          <button id="copy-link-btn" class="btn btn-secondary" type="button">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>نسخ الرابط</span>
+          </button>
+        </div>
+      </div>
+
+      <p id="install-hint" class="install-hint" aria-live="polite"></p>
+      <div id="app-url" class="link-box" aria-label="رابط التطبيق">https://badraldeenalarify722-lab.github.io/sn21/</div>
+    </section>
+
+    <section id="install-guide" class="card" aria-labelledby="guide-title">
+      <h2 id="guide-title" class="section-heading">خطوات التثبيت من المتصفح</h2>
+
+      <div class="tabs" role="tablist" aria-label="نوع الهاتف">
+        <button id="tab-android" class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="panel-android">
+          أندرويد (Chrome)
+        </button>
+        <button id="tab-ios" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-ios">
+          آيفون (Safari)
+        </button>
+      </div>
+
+      <div id="panel-android" role="tabpanel" aria-labelledby="tab-android">
+        <ol class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <span>افتح الرابط داخل متصفح <strong>Google Chrome</strong>.</span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <span>اضغط على أيقونة القائمة <strong>(⋮)</strong> أعلى المتصفح.</span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <span>اختر <strong>تثبيت التطبيق</strong> أو <strong>الإضافة إلى الشاشة الرئيسية</strong>، ثم أكّد التثبيت.</span>
+          </li>
+        </ol>
+      </div>
+
+      <div id="panel-ios" role="tabpanel" aria-labelledby="tab-ios" hidden>
+        <ol class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <span>افتح الرابط داخل متصفح <strong>Safari</strong>.</span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <span>اضغط على زر <strong>المشاركة</strong> أسفل الشاشة.</span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <span>اختر <strong>إضافة إلى الشاشة الرئيسية</strong> ثم اضغط <strong>إضافة</strong>.</span>
+          </li>
+        </ol>
+      </div>
+
+      <p class="meta-note">
+        هذه النسخة الأساسية القابلة للتثبيت من <strong>sn21</strong>؛ يتم تحديثها تلقائياً عند إضافة بقية شاشات وميزات التطبيق.
+      </p>
+    </section>
+
+    <footer class="app-footer">
+      <div class="footer-status">
+        <span id="connection-dot" class="status-dot" aria-hidden="true"></span>
+        <span id="connection-label">متصل وجاهز للعمل بدون إنترنت</span>
+      </div>
+      <span>sn21</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
