@@ -179,16 +179,17 @@ body {
 
 .link-box {
   margin-top: 14px;
-  padding: 10px 12px;
+  padding: 10px 10px;
   border-radius: var(--radius-sm);
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.78rem;
+  font-size: clamp(0.64rem, 2.65vw, 0.78rem);
   color: var(--text-muted);
   direction: ltr;
   text-align: center;
-  word-break: break-all;
+  white-space: nowrap;
+  overflow-x: auto;
 }
 
 .install-hint {
